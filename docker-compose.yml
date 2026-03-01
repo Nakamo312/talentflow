@@ -1,0 +1,30 @@
+services:
+  web:
+    build: ./web
+    ports:
+      - "8081:8080"
+    depends_on:
+      - ftp
+      - postgres
+
+  ftp:
+    build: ./ftp
+
+  redis:
+    image: redis:7-alpine
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: talentflow
+      POSTGRES_USER: talentflow
+      POSTGRES_PASSWORD: talentflow
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  worker:
+    build: ./worker
+    depends_on:
+      - redis
+      - postgres
+      - ftp

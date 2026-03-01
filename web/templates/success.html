@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TalentFlow - Application Received</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #050505;
+    --bg-raised: #0a0a0a;
+    --border: #1a1a1a;
+    --border-hover: #2a2a2a;
+    --text: #d4d4d4;
+    --text-muted: #555;
+    --text-dim: #2a2a2a;
+    --accent: #00e5ff;
+    --white: #f0f0f0;
+    --green: #00c853;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  nav {
+    padding: 0 48px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .logo-accent { color: var(--accent); }
+  .logo-cursor { animation: blink 1s step-end infinite; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+  }
+
+  .card {
+    border: 1px solid var(--border);
+    background: var(--bg-raised);
+    max-width: 520px;
+    width: 100%;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+    animation-delay: 0.15s;
+  }
+  .card::before,
+  .card::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+  }
+  .card::before {
+    top: -1px; left: -1px;
+    border-top: 2px solid var(--green);
+    border-left: 2px solid var(--green);
+  }
+  .card::after {
+    bottom: -1px; right: -1px;
+    border-bottom: 2px solid var(--green);
+    border-right: 2px solid var(--green);
+  }
+
+  .card-header {
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .checkmark {
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .checkmark::after {
+    content: '';
+    width: 10px;
+    height: 18px;
+    border: solid var(--green);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translate(-1px, -1px);
+  }
+  .card-header h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--white);
+  }
+  .card-header .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+
+  .card-body {
+    padding: 32px;
+  }
+  .card-body p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+  .card-body p strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .dl-link {
+    display: block;
+    margin-top: 24px;
+    padding: 14px 24px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s, color 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .dl-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .dl-link .arrow { font-size: 1.1rem; }
+
+  .back-link {
+    display: block;
+    margin-top: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--accent); }
+  .back-link::before { content: '<- '; color: var(--text-dim); }
+
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">talent<span class="logo-accent">flow</span><span class="logo-cursor">_</span></a>
+  <ul class="nav-links">
+    <li><a href="/#careers">Careers</a></li>
+    <li><a href="/admin">HR Portal</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="card">
+    <div class="card-header">
+      <div class="checkmark"></div>
+      <div>
+        <h1>Application received</h1>
+        <div class="tag">Status: processing</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <p>Thank you, <strong>{{.Name}}</strong>. Your application has been submitted successfully and is now being reviewed by our HR team.</p>
+      <a class="dl-link" href="/cv/{{.StoredName}}">
+        <span>{{.Filename}}</span>
+        <span class="arrow">&darr;</span>
+      </a>
+      <a class="back-link" href="/">Back to home</a>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

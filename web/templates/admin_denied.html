@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TalentFlow - Access Denied</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #050505;
+    --bg-raised: #0a0a0a;
+    --border: #1a1a1a;
+    --border-hover: #2a2a2a;
+    --text: #d4d4d4;
+    --text-muted: #555;
+    --text-dim: #2a2a2a;
+    --accent: #00e5ff;
+    --white: #f0f0f0;
+    --danger: #ff3333;
+    --danger-dim: #1a0808;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  nav {
+    padding: 0 48px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .logo-accent { color: var(--accent); }
+  .logo-cursor { animation: blink 1s step-end infinite; }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .logout-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 6px 16px;
+    background: transparent;
+    border: 1px solid var(--border-hover);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .logout-btn:hover {
+    border-color: var(--text-muted);
+    color: var(--text);
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+  }
+
+  .denied-box {
+    border: 1px solid #2a1010;
+    max-width: 500px;
+    width: 100%;
+    background: var(--danger-dim);
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+    animation-delay: 0.15s;
+  }
+  .denied-box::before,
+  .denied-box::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+  }
+  .denied-box::before {
+    top: -1px; left: -1px;
+    border-top: 2px solid var(--danger);
+    border-left: 2px solid var(--danger);
+  }
+  .denied-box::after {
+    bottom: -1px; right: -1px;
+    border-bottom: 2px solid var(--danger);
+    border-right: 2px solid var(--danger);
+  }
+
+  .denied-header {
+    padding: 20px 32px;
+    border-bottom: 1px solid #2a1010;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .denied-header h1 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--danger);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .denied-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: #661111;
+    letter-spacing: 0.08em;
+  }
+
+  .denied-body { padding: 32px; }
+  .denied-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.8rem;
+    color: var(--danger);
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .denied-body p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 12px;
+  }
+  .denied-body p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .denied-info {
+    margin-top: 24px;
+    padding: 14px 16px;
+    border: 1px solid #2a1010;
+    background: var(--bg);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 0.02em;
+    line-height: 1.8;
+  }
+  .denied-info span { color: var(--text-muted); }
+
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">talent<span class="logo-accent">flow</span><span class="logo-cursor">_</span></a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+    </ul>
+    <form method="POST" action="/logout" style="display:inline">
+      <button type="submit" class="logout-btn">Logout</button>
+    </form>
+  </div>
+</nav>
+
+<main>
+  <div class="denied-box">
+    <div class="denied-header">
+      <h1>Authorization failure</h1>
+      <div class="denied-code">ERR_403</div>
+    </div>
+    <div class="denied-body">
+      <div class="denied-title">Access Denied</div>
+      <p>Account <strong>{{.Username}}</strong> does not have the required clearance level to access this resource.</p>
+      <p>Contact your system administrator to request elevated privileges.</p>
+      <div class="denied-info">
+        <span>user:</span> {{.Username}}<br>
+        <span>clearance:</span> standard<br>
+        <span>required:</span> admin
+      </div>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>
